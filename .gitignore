@@ -1,0 +1,8 @@
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+data/raw/
+data/chunks.jsonl
+.DS_Store
+.DS_Store

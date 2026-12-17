@@ -1,0 +1,26 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test-and-eval:
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Unit tests (offline, fixture data)
+        run: pytest -q
+      - name: Build index from the live ESA guide
+        run: python -m esa_agent.ingest
+      - name: Retrieval eval
+        run: python eval/run_eval.py --retrieval-only
+      - name: Full answer eval (only if the API key secret is set)
+        if: env.ANTHROPIC_API_KEY != ''
+        run: python eval/run_eval.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: eval/results.md

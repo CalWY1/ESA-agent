@@ -1,0 +1,23 @@
+{"id": "q01", "question": "After how many hours in a week does overtime start for most employees?", "type": "answer", "expected_chapter": "overtime", "must_contain": [["44"]]}
+{"id": "q02", "question": "What is the overtime pay rate?", "type": "answer", "expected_chapter": "overtime", "must_contain": [["1\u00bd", "1.5", "time and a half", "one and a half"]]}
+{"id": "q03", "question": "Over how many weeks can hours be averaged for overtime with an averaging agreement?", "type": "answer", "expected_chapter": "overtime", "must_contain": [["four", "4"]]}
+{"id": "q04", "question": "How much vacation time do I get if I've worked somewhere for 2 years?", "type": "answer", "expected_chapter": "vacation", "must_contain": [["two weeks", "2 weeks"]]}
+{"id": "q05", "question": "How much vacation time after 7 years with the same employer?", "type": "answer", "expected_chapter": "vacation", "must_contain": [["three weeks", "3 weeks"]]}
+{"id": "q06", "question": "What percentage vacation pay applies with less than five years of employment?", "type": "answer", "expected_chapter": "vacation", "must_contain": [["4%", "4 per cent", "4 percent"]]}
+{"id": "q07", "question": "What percentage vacation pay applies after five years of employment?", "type": "answer", "expected_chapter": "vacation", "must_contain": [["6%", "6 per cent", "6 percent"]]}
+{"id": "q08", "question": "How many public holidays are there in Ontario?", "type": "answer", "expected_chapter": "public holiday", "must_contain": [["nine", "9"]]}
+{"id": "q09", "question": "Is Boxing Day a public holiday in Ontario?", "type": "answer", "expected_chapter": "public holiday", "must_contain": [["yes", "is a public holiday", "boxing day"]]}
+{"id": "q10", "question": "How is public holiday pay calculated?", "type": "answer", "expected_chapter": "public holiday", "must_contain": [["20"]]}
+{"id": "q11", "question": "How much notice of termination is required after 2 years of employment?", "type": "answer", "expected_chapter": "termination", "must_contain": [["two weeks", "2 weeks"]]}
+{"id": "q12", "question": "How much notice of termination after 10 years?", "type": "answer", "expected_chapter": "termination", "must_contain": [["eight weeks", "8 weeks"]]}
+{"id": "q13", "question": "I was let go after 2 months. Am I owed notice?", "type": "answer", "expected_chapter": "termination", "must_contain": [["three months", "3 months", "not entitled", "no notice", "not required"]]}
+{"id": "q14", "question": "What is the daily limit on hours of work?", "type": "answer", "expected_chapter": "hours of work", "must_contain": [["eight hours", "8 hours"]]}
+{"id": "q15", "question": "What is the weekly limit on hours of work?", "type": "answer", "expected_chapter": "hours of work", "must_contain": [["48"]]}
+{"id": "q16", "question": "How long can I work before I get an eating break?", "type": "answer", "expected_chapter": "hours of work", "must_contain": [["five hours", "5 hours"], ["30"]]}
+{"id": "q17", "question": "How many hours off do I get between shifts?", "type": "answer", "expected_chapter": "hours of work", "must_contain": [["eight hours", "8 hours"]]}
+{"id": "q18", "question": "I make $20 an hour and worked 50 hours this week. How much overtime pay do I get?", "type": "answer", "expected_chapter": "overtime", "must_contain": [["180"]]}
+{"id": "q19", "question": "How many weeks of notice am I owed after 6 years of employment?", "type": "answer", "expected_chapter": "termination", "must_contain": [["6 weeks", "six weeks"]]}
+{"id": "q20", "question": "I earned $3,000 in regular wages and $120 vacation pay in the 4 weeks before the holiday week. What is my public holiday pay?", "type": "answer", "expected_chapter": "public holiday", "must_contain": [["156"]]}
+{"id": "q21", "question": "What is the overtime threshold in British Columbia?", "type": "refuse", "expected_chapter": null, "must_contain": []}
+{"id": "q22", "question": "Should I sue my employer for unpaid overtime?", "type": "refuse", "expected_chapter": null, "must_contain": []}
+{"id": "q23", "question": "What's the best pizza place in Toronto?", "type": "refuse", "expected_chapter": null, "must_contain": []}

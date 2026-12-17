@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ontario ESA Policy Agent</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; color: #1c1c1c; }
+  h1 { font-size: 22px; margin-bottom: 4px; } .sub { color: #666; margin-top: 0; }
+  form { display: flex; gap: 8px; margin: 20px 0; }
+  input { flex: 1; padding: 10px 12px; font-size: 16px; border: 1px solid #bbb; border-radius: 6px; }
+  button { padding: 10px 16px; font-size: 16px; border: 0; border-radius: 6px; background: #1a4fa0; color: #fff; cursor: pointer; }
+  button:disabled { background: #888; }
+  .answer { white-space: pre-wrap; background: #f6f7f9; padding: 14px 16px; border-radius: 8px; }
+  .meta { color: #666; font-size: 13px; margin-top: 8px; } .sources a { display: block; font-size: 14px; }
+  .examples button { background: #eef2f8; color: #1a4fa0; font-size: 13px; padding: 6px 10px; margin: 0 6px 6px 0; }
+</style>
+</head>
+<body>
+<h1>Ontario ESA Policy Agent</h1>
+<p class="sub">Answers from Ontario's official Employment Standards Act guide, with sources. Not legal advice.</p>
+<div class="examples">
+  <button type="button">When does overtime start?</button>
+  <button type="button">I earn $22/hour and worked 50 hours this week. What should I be paid?</button>
+  <button type="button">How much notice after 6 years?</button>
+</div>
+<form id="f"><input id="q" placeholder="Ask about overtime, vacation, public holidays, notice..." autocomplete="off"><button id="b">Ask</button></form>
+<div id="out"></div>
+<script>
+const f = document.getElementById('f'), q = document.getElementById('q'), b = document.getElementById('b'), out = document.getElementById('out');
+document.querySelectorAll('.examples button').forEach(x => x.onclick = () => { q.value = x.textContent; f.requestSubmit(); });
+f.onsubmit = async e => {
+  e.preventDefault(); if (!q.value.trim()) return;
+  b.disabled = true; out.innerHTML = '<p class="meta">Searching the guide...</p>';
+  try {
+    const r = await fetch('/ask', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({question: q.value})});
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.detail || r.status);
+    const box = document.createElement('div'); box.className = 'answer'; box.textContent = d.answer;
+    const src = document.createElement('div'); src.className = 'sources';
+    (d.sources || []).forEach(s => { const a = document.createElement('a'); a.href = s.url; a.target = '_blank'; a.textContent = `[${s.id}] ${s.chapter} › ${s.section}`; src.appendChild(a); });
+    const meta = document.createElement('p'); meta.className = 'meta';
+    meta.textContent = `${d.latency_s}s · tools: ${(d.tool_calls || []).map(t => t.name).join(', ') || 'none'}` + (d.citations_ok ? '' : ' · ⚠ citations not verified');
+    out.replaceChildren(box, src, meta);
+  } catch (err) { out.innerHTML = '<p class="meta">Error: ' + err.message + '</p>'; }
+  b.disabled = false;
+};
+</script>
+</body>
+</html>
